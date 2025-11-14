@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบส่งของ/เบิกของ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ระบบส่งของ/เบิกของ</h1>
+
+  <div class="admin-section">
+    <input type="password" id="adminPass" placeholder="ใส่รหัสเพื่อจัดการสิ่งของ">
+    <button id="adminConfirm">ยืนยัน</button>
+  </div>
+
+  <div id="items" class="items-container"></div>
+  <div id="summaryList" class="summary"></div>
+
+  <div class="historyButtonContainer">
+    <button id="historyBtn">ประวัติ</button>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <div id="modal" class="modal">
+    <h2 id="modalTitle"></h2>
+    <label>เลือกประเภท:</label>
+    <select id="actionType">
+      <option value="ส่งของ">ส่งของ</option>
+      <option value="เบิกของ">เบิกของ</option>
+    </select><br><br>
+
+    <label>จำนวน:</label>
+    <input type="number" id="quantity" min="1" value="1"><br><br>
+
+    <label>ชื่อคน:</label>
+    <select id="person"></select><br><br>
+
+    <button id="saveBtn">บันทึก</button>
+    <button class="closeBtn">ยกเลิก</button>
+  </div>
+
+  <div id="historyModal" class="modal large">
+    <h3>ประวัติการส่งของ/เบิกของ</h3>
+
+    <div id="passwordSection">
+      <p>กรอกรหัสเพื่อแก้ไขประวัติ:</p>
+      <input type="password" id="editPassword" placeholder="ใส่รหัส">
+      <button id="checkPassword">ตกลง</button>
+    </div>
+
+    <div id="editPersonSection" style="display:none; margin-top:20px;">
+      <h4>แก้ไขรายชื่อคน</h4>
+      <ul id="personList"></ul>
+      <input type="text" id="newPersonName" placeholder="ชื่อคนใหม่">
+      <button id="addPersonBtn">➕ เพิ่มชื่อ</button>
+    </div>
+
+    <table class="historyTable">
+      <thead>
+        <tr>
+          <th>วันที่/เวลา</th>
+          <th>ชื่อ</th>
+          <th>ประเภท</th>
+          <th>สิ่งของ</th>
+          <th>จำนวน</th>
+          <th>จำนวนที่เหลือ</th>
+          <th id="actionHeader" style="display:none;">การจัดการ</th>
+        </tr>
+      </thead>
+      <tbody id="historyTableBody"></tbody>
+    </table>
+    <button class="closeBtn">ปิด</button>
+  </div>
+
+  <div id="manageModal" class="modal">
+    <h3>จัดการสิ่งของ</h3>
+    <button id="addItemBtn">➕ เพิ่มสิ่งของ</button>
+    <button id="removeItemBtn">➖ ลบสิ่งของ</button><br><br>
+
+    <div id="managePersonSection" style="margin-top:20px;">
+      <h4>รายชื่อคน (แก้ไขได้)</h4>
+      <ul id="managePersonList"></ul>
+      <input type="text" id="manageNewPersonName" placeholder="ชื่อคนใหม่">
+      <button id="manageAddPersonBtn">➕ เพิ่มชื่อ</button>
+    </div>
+
+    <button class="closeBtn">ปิด</button>
+  </div>
+
+  <div id="addItemModal" class="modal">
+    <h3>เพิ่มสิ่งของใหม่</h3>
+    <input type="text" id="newItemName" placeholder="ชื่อสิ่งของ"><br><br>
+    <input type="file" id="newItemImage" accept="image/*"><br><br>
+    <img id="preview" src="" style="width:100px;display:none;border:1px solid #ccc;"><br><br>
+    <button id="saveNewItem">บันทึก</button>
+    <button class="closeBtn">ยกเลิก</button>
+  </div>
+
+  <div id="removeItemModal" class="modal">
+    <h3>ลบสิ่งของ</h3>
+    <select id="removeSelect"></select><br><br>
+    <button id="deleteItem">ลบ</button>
+    <button class="closeBtn">ยกเลิก</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
